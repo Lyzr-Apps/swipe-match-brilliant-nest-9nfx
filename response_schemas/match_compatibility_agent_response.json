@@ -1,0 +1,16 @@
+{
+  "agent_name": "Match Compatibility Agent",
+  "agent_id": "6998d054344803d1bba895b2",
+  "description": "Analyzes two user profiles (interests, bio, preferences) and generates a short 1-2 line compatibility insight displayed on the profile card during swiping.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "compatibility_insight": "string",
+    "compatibility_score": "number"
+  },
+  "example_response": {
+    "compatibility_insight": "sample string",
+    "compatibility_score": 0
+  }
+}

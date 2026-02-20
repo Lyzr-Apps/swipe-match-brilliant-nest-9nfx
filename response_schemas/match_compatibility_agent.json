@@ -1,0 +1,15 @@
+{
+  "agent_id": "6998d054344803d1bba895b2",
+  "agent_name": "Match Compatibility Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "compatibility_insight": "string",
+    "compatibility_score": "number"
+  },
+  "sample_response": {
+    "compatibility_insight": "You both share a love for hiking and indie music -- perfect weekend adventure partners!",
+    "compatibility_score": 82
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "agents": {
+    "match_compatibility_agent": {
+      "agent_id": "6998d054344803d1bba895b2",
+      "name": "Match Compatibility Agent",
+      "status": "created",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "agent_type": "json",
+      "accessor": "json",
+      "has_module_outputs": false,
+      "trigger": "Auto on each card load in Discover screen"
+    },
+    "icebreaker_coach_agent": {
+      "agent_id": "6998d0547349d43f05d380fd",
+      "name": "Icebreaker Coach Agent",
+      "status": "created",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "agent_type": "json",
+      "accessor": "json",
+      "has_module_outputs": false,
+      "trigger": "Suggest Opener button in Chat screen"
+    }
+  },
+  "rag_ids": {},
+  "schedule_ids": {},
+  "workflow_pattern": "multiple_independent",
+  "total_agents": 2
+}

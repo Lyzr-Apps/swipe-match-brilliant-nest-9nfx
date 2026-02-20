@@ -1,0 +1,24 @@
+{
+  "agent_name": "Icebreaker Coach Agent",
+  "agent_id": "6998d0547349d43f05d380fd",
+  "description": "Generates 3 personalized conversation starter suggestions based on both matched users' profiles, interests, and bios to help users break the ice.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "suggestions": [
+      {
+        "text": "string",
+        "type": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "suggestions": [
+      {
+        "text": "sample string",
+        "type": "sample string"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "agent_id": "6998d0547349d43f05d380fd",
+  "agent_name": "Icebreaker Coach Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "suggestions": [
+      {
+        "text": "string",
+        "type": "string"
+      }
+    ]
+  },
+  "sample_response": {
+    "suggestions": [
+      {
+        "text": "If we had to plan the ultimate road trip playlist together, what's the one song you'd absolutely insist on adding?",
+        "type": "playful"
+      },
+      {
+        "text": "I noticed you're into photography -- what's the most unexpected thing you've ever captured on camera?",
+        "type": "interest"
+      },
+      {
+        "text": "Your bio mentions loving sunsets at the beach. Is there a particular place where you had your most memorable one?",
+        "type": "thoughtful"
+      }
+    ]
+  }
+}

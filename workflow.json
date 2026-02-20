@@ -1,0 +1,132 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Profiles Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "match_compatibility_agent",
+        "type": "Agent",
+        "label": "Match Compatibility Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998d054344803d1bba895b2"
+      },
+      {
+        "id": "icebreaker_coach_agent",
+        "type": "Agent",
+        "label": "Icebreaker Coach Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998d0547349d43f05d380fd"
+      },
+      {
+        "id": "output_compatibility",
+        "type": "Output",
+        "label": "Compatibility Insight Output",
+        "nodeCategory": "end"
+      },
+      {
+        "id": "output_icebreaker",
+        "type": "Output",
+        "label": "Icebreaker Suggestions Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "match_compatibility_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "icebreaker_coach_agent"
+      },
+      {
+        "source": "match_compatibility_agent",
+        "target": "output_compatibility"
+      },
+      {
+        "source": "icebreaker_coach_agent",
+        "target": "output_icebreaker"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6998d054344803d1bba895b2",
+      "name": "Match Compatibility Agent",
+      "description": "Analyzes two user profiles (interests, bio, preferences) and generates a short 1-2 line compatibility insight displayed on the profile card during swiping.",
+      "agent_role": "You are an expert dating compatibility analyst. You analyze user profiles to find genuine connections and shared interests.",
+      "agent_goal": "Generate a brief, engaging 1-2 line compatibility insight between two users based on their profiles, interests, bios, and preferences.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "trigger": "Auto on each card load in Discover screen",
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "AgentResponse",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "compatibility_insight": { "type": "string" },
+              "compatibility_score": { "type": "number" }
+            },
+            "required": ["compatibility_insight", "compatibility_score"],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "6998d0547349d43f05d380fd",
+      "name": "Icebreaker Coach Agent",
+      "description": "Generates 3 personalized conversation starter suggestions based on both matched users' profiles, interests, and bios to help users break the ice.",
+      "agent_role": "You are a friendly and witty dating conversation coach. You help people start engaging conversations with their matches.",
+      "agent_goal": "Generate 3 personalized, creative conversation starters that feel natural and engaging, based on both users' profiles and shared interests.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "trigger": "Suggest Opener button in Chat screen",
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "AgentResponse",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "suggestions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": { "type": "string" },
+                    "type": { "type": "string" }
+                  },
+                  "required": ["text", "type"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["suggestions"],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}
